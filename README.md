@@ -4,11 +4,22 @@
 
 ![ORCA 6.1](https://img.shields.io/badge/ORCA-6.1-1f6feb?style=flat-square) ![R2SCAN-3C](https://img.shields.io/badge/R2SCAN--3C-8250df?style=flat-square) ![PBE0-D4/def2-TZVP](https://img.shields.io/badge/PBE0--D4%2Fdef2--TZVP-8250df?style=flat-square) ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 
-[Результат](#результат) · [Что в репозитории](#что-в-репозитории) · [Как повторить](#как-повторить)
+[Документация](#документация) · [Результат](#результат) · [Что в репозитории](#что-в-репозитории) · [Как повторить](#как-повторить)
 
 </div>
 
 Двухэтапный расчёт нейтрального кластера B6. Сначала стартовые геометрии с мультиплетностями 1, 3 и 5 оптимизируются на уровне R2SCAN-3C, затем десять лучших структур уточняются на PBE0-D4/def2-TZVP с расчётом частот. Все десять финальных расчётов сошлись в один триплетный минимум симметрии `C2h` без мнимых частот.
+
+## Документация
+
+| Документ | О чём |
+|---|---|
+| [Методика расчёта](docs/methodology.md) | Уровни теории, входные файлы ORCA, отбор структур и проверка минимума |
+| [Состав репозитория и формат данных](docs/data-format.md) | Структура папок, файлы расчёта и колонки всех таблиц CSV |
+| [Как повторить расчёт](docs/reproduce.md) | Порядок запуска скриптов, время расчёта и значения для сверки |
+| [Многостартовый DFT-поиск устойчивой геометрии нейтрального кластера B₆ методом ORCA 6.1](results/B6_final_report.md) | Отчёт: методика, скрининг, финальный этап, частоты |
+| [B6_ORCA_campaign: отчет v2 без новых расчетов](results/B6_final_report_v2.md) | Дополнение: ZPE, энергия Гиббса, `<S²>`, уникальные минимумы |
+| [B6 vibrational analysis](results/vibrations/B6/README.md) | Частоты и нормальные моды выбранной структуры |
 
 ## Результат
 
@@ -119,7 +130,7 @@ python3 scripts/build_b6_report.py --project-dir .
 
 `run_all.sh` запускает расчёты по одному и пропускает уже завершённые. `rerun_failed.sh` повторяет те, что не завершились или не сошлись, а старые `.out` и `.err` сохраняет с суффиксом `.bak_` и временем запуска. На первом этапе частоты не считаются, поэтому в `results.csv` у всех строк `is_true_minimum = False`.
 
-`prepare_final_candidates.py` берёт 10 лучших сошедшихся структур скрининга без геометрических дублей и готовит для них расчёты `PBE0 def2-TZVP D4 def2/J RIJCOSX TightSCF TightOpt Opt Freq`.
+`prepare_final_candidates.py` берёт 10 лучших сошедшихся структур скрининга и по умолчанию отбрасывает геометрические дубли (в опубликованном наборе повторы не отбрасывались, см. [методику](docs/methodology.md)) и готовит для них расчёты `PBE0 def2-TZVP D4 def2/J RIJCOSX TightSCF TightOpt Opt Freq`.
 
 Пути в итоговых CSV записываются относительно корня репозитория. Отчёт v2 и дополнительные таблицы строит `scripts/extract_extras.py`, графики колебаний строит `scripts/plot_b6_vibrations_matplotlib.py`.
 
