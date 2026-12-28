@@ -1,4 +1,12 @@
+<div align="center">
+
 # Поиск устойчивой геометрии кластера B6 в ORCA 6.1
+
+![ORCA 6.1](https://img.shields.io/badge/ORCA-6.1-1f6feb?style=flat-square) ![R2SCAN-3C](https://img.shields.io/badge/R2SCAN--3C-8250df?style=flat-square) ![PBE0-D4/def2-TZVP](https://img.shields.io/badge/PBE0--D4%2Fdef2--TZVP-8250df?style=flat-square) ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+
+[Результат](#результат) · [Что в репозитории](#что-в-репозитории) · [Как повторить](#как-повторить)
+
+</div>
 
 Двухэтапный расчёт нейтрального кластера B6. Сначала стартовые геометрии с мультиплетностями 1, 3 и 5 оптимизируются на уровне R2SCAN-3C, затем десять лучших структур уточняются на PBE0-D4/def2-TZVP с расчётом частот. Все десять финальных расчётов сошлись в один триплетный минимум симметрии `C2h` без мнимых частот.
 
